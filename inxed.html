@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنصة المتكاملة لتجارة الأجهزة الإلكترونية</title>
+    <style>
+        /* تصميم عصري مستوحى من مواقع التسوق العالمية */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0; color: #333; }
+        
+        /* شريط العنوان العلوي (أمازون ستايل) */
+        .navbar { background-color: #131921; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; color: white; }
+        .navbar .logo { font-size: 24px; font-weight: bold; color: #f2a742; }
+        .search-container { flex: 1; max-width: 600px; margin: 0 20px; display: flex; }
+        .search-input { width: 100%; padding: 10px 15px; border: none; border-radius: 4px 0 0 4px; font-size: 16px; outline: none; }
+        .search-btn { background-color: #f2a742; border: none; padding: 0 20px; border-radius: 0 4px 4px 0; cursor: pointer; font-size: 16px; font-weight: bold; }
+
+        .main-layout { max-width: 1300px; margin: 30px auto; display: grid; grid-template-columns: 320px 1fr; gap: 30px; padding: 0 20px; }
+        
+        /* لوحة إضافة المنتجات (أولكس ستايل) */
+        .admin-sidebar { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); height: fit-content; }
+        .admin-sidebar h3 { margin-top: 0; color: #131921; border-bottom: 2px solid #f4f6f9; padding-bottom: 10px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #666; font-size: 14px; }
+        .form-group input, .form-group select { width: 92%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 15px; }
+        .btn-submit { width: 100%; background-color: #131921; color: white; border: none; padding: 12px; font-size: 16px; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .btn-submit:hover { background-color: #f2a742; color: #131921; }
+
+        /* شبكة عرض الأجهزة */
+        .products-section h2 { margin-top: 0; color: #131921; display: flex; justify-content: space-between; align-items: center; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        
+        /* كارت الجهاز */
+        .product-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; display: flex; flex-direction: column; transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-image-placeholder { height: 180px; background-color: #eaedd5; display: flex; justify-content: center; align-items: center; font-size: 50px; }
+        .product-details { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+        .product-title { font-size: 18px; font-weight: bold; margin: 0 0 8px 0; color: #131921; }
+        .product-status { font-size: 13px; color: #718096; margin-bottom: 10px; background: #edf2f7; padding: 3px 8px; border-radius: 4px; width: fit-content; }
+        .product-price { font-size: 20px; font-weight: bold; color: #b12704; margin-top: auto; }
+        .btn-buy { background-color: #ffd814; border: 1px solid #fcd200; padding: 8px; border-radius: 20px; margin-top: 10px; cursor: pointer; font-weight: bold; width: 100%; }
+        .btn-buy:hover { background-color: #f7ca00; }
+    </style>
+</head>
+<body>
+
+<!-- شريط الموقع العلوي -->
+<div class="navbar">
+    <div class="logo">E-MARKET 🛒</div>
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن أجهزة كمبيوتر، هواتف، شاشات..." oninput="searchProducts()">
+        <button class="search-btn">بحث</button>
+    </div>
+    <div style="font-weight: bold; cursor: pointer;">حساب التاجر 👤</div>
+</div>
+
+<!-- التقسيم الرئيسي للموقع -->
+<div class="main-layout">
+    
+    <!-- لوحة التحكم الإدارية لرفع جهاز جديد (أولكس) -->
+    <div class="admin-sidebar">
+        <h3>➕ بيع جهاز جديد</h3>
+        <div class="form-group">
+            <label>اسم الجهاز بالكامل:</label>
+            <input type="text" id="pName" placeholder="مثال: لابتوب ديل Core i7">
+        </div>
+        <div class="form-group">
+            <label>سعر البيع (جنيه):</label>
+            <input type="number" id="pPrice" placeholder="مثال: 18500">
+        </div>
+        <div class="form-group">
+            <label>تصنيف الجهاز:</label>
+            <select id="pCategory">
+                <option value="💻 حواسب وأجهزة كمبيوتر">كمبيوتر ولابتوب</option>
+                <option value="📱 هواتف وتابلت">موبايلات وهواتف</option>
+                <option value="🎮 ألعاب وفيديو جيم">بلاي ستيشن وألعاب</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>حالة الجهاز:</label>
+            <input type="text" id="pStatus" placeholder="مثال: كسر زيرو بالعلبة">
+        </div>
+        <button class="btn-submit" onclick="addProduct()">نشر الإعلان على المنصة 🚀</button>
+    </div>
+
+    <!-- شبكة عرض المنتجات الفاخرة (أمازون) -->
+    <div class="products-section">
+        <h2>🔥 البضائع المعروضة حديثاً <span id="itemsCount" style="font-size: 16px; color: #718096;">(عدد الأجهزة: 0)</span></h2>
+        <div class="products-grid" id="marketGrid">
+            <!-- الكروت البرمجية تظهر هنا تلقائياً -->
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // قاعدة بيانات الموقع المحفوظة برمجياً داخل ذاكرة التصفح
+    let productsDatabase = JSON.parse(localStorage.getItem("amazon_olx_db")) || [
+        {name: "لابتوب Lenovo Legion 5 Gaming", price: 42000, category: "💻 حواسب وأجهزة كمبيوتر", status: "مستعمل بحالة ممتازة - رام 16", icon: "💻"},
+        {name: "هاتف iPhone 14 Pro 256GB", price: 39000, category: "📱 هواتف وتابلت", status: "جديد متبرشم - ضمان محلي", icon: "📱"},
+        {name: "جهاز PlayStation 5 مع ذراعين", price: 28500, category: "🎮 ألعاب وفيديو جيم", status: "كسر زيرو شغال شهرين فقط", icon: "🎮"}
+    ];
+
+    // تشغيل وعرض المنتجات فور فتح الموقع
+    renderMarket(productsDatabase);
+
+    function addProduct() {
+        let name = document.getElementById("pName").value.trim();
+        let price = parseFloat(document.getElementById("pPrice").value);
+        let category = document.getElementById("pCategory").value;
+        let status = document.getElementById("pStatus").value.trim();
+
+        if (name === "" || isNaN(price) || status === "") {
+            alert("برجاء إدخال تفاصيل الجهاز كاملة وبشكل صحيح!");
+            return;
+        }
+
+        // تحديد أيقونة بصرية للمنتج بناء على تصنيفه
+        let icon = category.includes("حواسب") ? "💻" : (category.includes("هواتف") ? "📱" : "🎮");
+
+        // إضافة المنتج الجديد لأول مصفوفة العرض
+        productsDatabase.unshift({name: name, price: price, category: category, status: status, icon: icon});
+        localStorage.setItem("amazon_olx_db", JSON.stringify(productsDatabase));
+        
+        renderMarket(productsDatabase);
+        
+        // تفريغ خانات المدخلات
+        document.getElementById("pName").value = "";
+        document.getElementById("pPrice").value = "";
+        document.getElementById("pStatus").value = "";
+    }
+
+    function renderMarket(dataArray) {
+        let grid = document.getElementById("marketGrid");
+        let countDisplay = document.getElementById("itemsCount");
+        grid.innerHTML = "";
+        
+        countDisplay.innerText = `(عدد الأجهزة المتاحة: ${dataArray.length})`;
+
+        if(dataArray.length === 0) {
+            grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: #a0aec0; padding: 40px; font-size: 18px;">لا توجد أجهزة تطابق بحثك حالياً!</div>`;
+            return;
+        }
+
+        dataArray.forEach(product => {
+            grid.innerHTML += `
+                <div class="product-card">
+                    <div class="product-image-placeholder">${product.icon}</div>
+                    <div class="product-details">
+                        <h3 class="product-title">${product.name}</h3>
+                        <span class="product-status">${product.status}</span>
+                        <div style="font-size:12px; color:#a0aec0; margin-bottom:10px;">${product.category}</div>
+                        <div class="product-price">${product.price.toLocaleString()} جنيه</div>
+                        <button class="btn-buy" onclick="alert('تم إرسال طلب الشراء لصاحب الجهاز!')">شراء الآن 📦</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // كود محرك البحث الذكي (Filter) يعمل أثناء الكتابة مباشرة
+    function searchProducts() {
+        let text = document.getElementById("searchInput").value.toLowerCase();
+        let filteredArray = productsDatabase.filter(product => {
+            return product.name.toLowerCase().includes(text) || product.status.toLowerCase().includes(text);
+        });
+        renderMarket(filteredArray);
+    }
+</script>
+
+</body>
+</html>
